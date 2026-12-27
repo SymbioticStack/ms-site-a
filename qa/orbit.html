@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><head>
+<meta charset=utf-8><title>10 секунд · Проход через монитор</title>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<meta name=robots content=noindex>
+<style>
+*{box-sizing:border-box}body{display:grid;grid-template-rows:1fr 76px;height:100vh;height:100svh;margin:0;background:#191d21;color:#f5f2eb;font:15px Arial,sans-serif}
+iframe{border:0;width:100%;height:100%;min-height:0}section{display:flex;align-items:center;padding:0 3vw;gap:2vw}input{flex:1;min-width:30px;accent-color:#3465e9}button{background:#f5f2eb;color:#191d21;border:0;border-radius:32px;font:inherit;width:116px;height:44px;cursor:pointer}output{font-variant-numeric:tabular-nums;width:58px}button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:670px){span{display:none}}
+</style></head>
+<body><iframe title="Проба движения камеры" src="../index.html#/story/3"></iframe>
+<section><span>Дуга и проход через монитор</span><button disabled>Загрузка</button><input type=range aria-label="Секунды" min=0 max=10 step=.01 value=0 disabled><output>0,00 с</output></section>
+<script>
+const frame=document.querySelector('iframe'),btn=document.querySelector('button'),at=document.querySelector('input'),out=document.querySelector('output');
+let start=null,id=0;
+function place(t){
+ const p=t<5.5?14.4+t*7.6/5.5:t<6.5?22+(t-5.5)*4.65:t<9?26.65+5.75*(t-6.5)/2.5:32.407;
+ const d=frame.contentDocument;frame.contentWindow.scrollTo(0,Math.round((d.querySelector('#film').offsetHeight-d.querySelector('#stage').offsetHeight)*p/100));
+ at.value=t;out.textContent=t.toFixed(2).replace('.',',')+' с'
+}
+function stop(){cancelAnimationFrame(id);start=null;btn.textContent=+at.value===10?'Повторить':'Смотреть'}
+function play(now){const t=Math.min(10,(now-start)/1000);place(t);if(t===10)stop();else id=requestAnimationFrame(play)}
+btn.onclick=()=>{if(start!==null){stop();return}if(+at.value===10)place(0);start=performance.now()-at.value*1000;btn.textContent='Пауза';id=requestAnimationFrame(play)};
+at.oninput=()=>{stop();place(+at.value)};
+frame.onload=async()=>{if(!frame.contentDocument.querySelector('#film'))return;await frame.contentDocument.fonts.ready;stop();place(0);btn.disabled=at.disabled=false};
+</script></body></html>
