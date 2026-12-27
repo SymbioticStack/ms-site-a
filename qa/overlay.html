@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Контроль стыка 50%</title>
+<style>body{margin:0;background:#c9c9c9}iframe{position:absolute;border:none;transform-origin:top left}pre{position:absolute;top:670px;font:14px monospace;white-space:pre-wrap}</style>
+<pre id="result">Сверка…</pre>
+<script>
+const frames=(win)=>new Promise(r=>win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>win.requestAnimationFrame(r))));
+async function add(w,h,x,t,opacity) {
+ const f=document.createElement('iframe');f.width=w;f.height=h;f.src='../index.html';f.style.cssText='left:'+x+'px;transform:scale(.7);opacity:'+opacity+';';
+ await new Promise(r=>{f.onload=r;document.body.appendChild(f)});
+ const d=f.contentDocument,win=f.contentWindow,layer=d.querySelector('#glass'),stage=d.querySelector('#stage');
+ await d.fonts.ready;
+ const target=(d.querySelector('#film').offsetHeight-stage.clientHeight)*.324;
+ const go=async dy=>{win.scrollTo(0,Math.floor(target)+dy);await frames(win);let tries=0;while(dy<0&&(layer.hidden||!['reel','gl'].includes(d.querySelector('#scenery').dataset.renderer))&&tries++<60)await frames(win);
+ const b=layer.getBoundingClientRect();if(!b.width||layer.hidden)throw new Error('Empty frame');return [b.left,b.top,b.right,b.bottom]};
+ let before=await go(-1),after=await go(1),back=await go(-1);
+ if(t>0)await go(1);
+ const delta=(a,b)=>Math.max(...[0,2].flatMap(i=>[1,3].map(j=>Math.hypot(a[i]-b[i],a[j]-b[j]))));
+ return [w,stage.clientHeight,d.querySelector('#scenery').dataset.renderer,delta(before,after),delta(before,back),layer.hidden]
+}
+(async()=>{let m=await Promise.all([...[1440,360].flatMap(w=>[-1,1].map(t=>add(w,w===360?800:900,w===360?1025:0,t,t===1?.5:1)))]);result.textContent='W, H, режим, углы вперёд (px), повтор (px), скрыт\n'+m.map(x=>JSON.stringify(x)).join('\n')})()
+</script>

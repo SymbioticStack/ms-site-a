@@ -1,0 +1,31 @@
+.ex-scene {display:grid;grid-template-columns:minmax(0,1.9fr) minmax(min(19rem,50%),1fr);align-items:center;gap:clamp(1.5rem,5vw,6rem);padding-block:1rem 2rem;color:var(--ink)}
+.ex-view {position:relative;min-width:0;align-self:start;aspect-ratio:8/5;overflow:hidden}
+.ex-view svg,.ex-view canvas {position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none}
+.ex-view canvas{cursor:grab;touch-action:pan-y pinch-zoom}
+.ex-view canvas:active{cursor:grabbing}
+.ex-view canvas[hidden]{display:none}
+.ex-controls {min-width:0;display:grid;align-content:center;gap:1.15rem;overflow-wrap:anywhere}
+.ex-controls button,.ex-pass summary{min-height:44px;min-width:44px;padding:.6rem .8rem;font:inherit;font-weight:700;color:var(--ink);border-radius:0;letter-spacing:-.02em;cursor:pointer;text-align:center;border:0;background:transparent}
+.ex-controls p,.ex-pass p{font-size:1rem;line-height:1.45;margin:0}
+.ex-controls>p {font-weight:700;margin-bottom:-.6rem}
+.ex-choices{display:flex;flex-wrap:wrap;gap:1px}
+.ex-choices button{flex:1 1 auto;border:1px solid #99978f}
+.ex-choices button:hover,.ex-pass summary:hover{color:var(--blue);background:#eeeae2}
+.ex-choices button[aria-pressed=true],.ex-controls .ex-trip{color:#fff;background:var(--blue);border-color:var(--blue)}
+.ex-choices button[aria-pressed=true]:hover,.ex-controls .ex-trip:hover{background:#123899;color:white}
+.ex-controls :is(button,input,summary):focus-visible{outline:3px solid var(--blue);outline-offset:3px;z-index:1}
+.ex-range{display:grid;grid-template-columns:auto auto;align-items:center;gap:.2rem 1rem;font-weight:700}
+.ex-range output{color:var(--blue);font-variant-numeric:tabular-nums;text-align:right}
+.ex-range input[type=range]{appearance:auto;display:block;grid-column:span 2;width:100%;min-width:0;padding:0;min-height:44px;margin:0;accent-color:var(--blue);cursor:pointer;background:transparent;border:0}
+.ex-reading h2{margin:0 0 .6rem;font-weight:400;font-size:clamp(1.5rem,2.4vw,2.5rem);line-height:1.1;letter-spacing:-.05em}
+.ex-info,.ex-info dt,.ex-info dd{margin:0;font-size:1rem}
+.ex-info>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;border-bottom:1px solid #b6b3ae;padding:.55rem 0}
+.ex-info dd {font-variant-numeric:tabular-nums;font-weight:700}
+.ex-pass{border-top:1px solid #99978f;border-bottom:1px solid #99978f}
+.ex-pass summary{text-align:left;padding:.8rem 0;color:var(--blue)}
+.ex-pass p{padding:1rem 0}
+@media (max-width:52rem){
+  .ex-scene{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  .ex-controls {gap:1rem}
+  .ex-choices button {padding-inline:.4rem}
+}
